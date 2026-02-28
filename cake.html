@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CupYork - Delicious Cupcakes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        #mobile-menu.hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-0 md:p-8">
+
+    <div class="w-full max-w-7xl flex flex-col md:flex-row overflow-hidden shadow-2xl md:rounded-3xl min-h-[100vh] md:min-h-[700px] bg-white">
+        
+        <!-- Left Section: Image Panel (Pink Side) -->
+        <div class="w-full md:w-1/2 bg-[#ff69b4] relative overflow-hidden flex items-center justify-center p-12 md:p-16">
+            <!-- Brand Logo -->
+            <div class="absolute top-8 left-8 text-white font-black text-2xl tracking-tighter z-20">
+                CupYork
+            </div>
+            
+            <!-- Cupcake Image -->
+            <div class="relative z-10 w-full max-w-sm transform hover:rotate-2 transition-transform duration-500">
+                <!-- Replace with your actual image path -->
+                <img src="./93aa553c94aa1846608acad57ae3b9aa14669b1d.png" 
+                     alt="Delicious Cupcake" 
+                     class="rounded-3xl shadow-2xl w-full object-cover aspect-square bg-pink-200">
+            </div>
+            
+            <!-- Decorative Blobs -->
+            <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-pink-400 rounded-full opacity-40 blur-3xl"></div>
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-white rounded-full opacity-10 blur-2xl"></div>
+        </div>
+
+        <!-- Right Section: Content Panel (White Side) -->
+        <div class="w-full md:w-1/2 bg-[#fcfaff] p-8 md:p-16 flex flex-col justify-between relative">
+            
+            <!-- Navigation -->
+            <nav class="flex items-center justify-between mb-12 md:mb-0">
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex space-x-8 text-sm font-semibold text-gray-500">
+                    <a href="#" class="hover:text-purple-600 transition">About</a>
+                    <a href="#" class="hover:text-purple-600 transition">Features</a>
+                    <a href="#" class="hover:text-purple-600 transition">Pricing</a>
+                </div>
+
+                <div class="flex items-center gap-4 ml-auto">
+                    <button class="border border-gray-200 px-6 py-2 rounded-full text-sm font-bold text-gray-700 hover:bg-white hover:shadow-md transition">
+                        Log in
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="menu-btn" class="lg:hidden p-2 text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden absolute top-24 left-0 w-full bg-white shadow-xl z-30 flex flex-col p-6 space-y-4 border-b lg:hidden">
+                <a href="#" class="font-semibold text-gray-700">About</a>
+                <a href="#" class="font-semibold text-gray-700">Features</a>
+                <a href="#" class="font-semibold text-gray-700">Pricing</a>
+                <a href="#" class="font-semibold text-gray-700">Team</a>
+            </div>
+
+            <!-- Main Content -->
+            <div class="max-w-md mx-auto md:mx-0 py-10">
+                <h1 class="text-4xl lg:text-6xl font-black text-gray-900 leading-[1.1] mb-6">
+                    Delicious cupcakes<br> 
+                    from <span class="text-[#7b5ef2]">CupYork</span>
+                </h1>
+                <p class="text-gray-500 text-lg md:text-xl leading-relaxed mb-10">
+                    You are beautiful and deserve delicious cupcakes. Buy it now and enjoy the tenderness!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button class="bg-[#a855f7] hover:bg-[#9333ea] text-white px-10 py-5 rounded-full font-bold text-lg shadow-xl shadow-purple-100 transition-all transform hover:-translate-y-1 active:scale-95">
+                        Buy now
+                    </button>
+                    <button class="px-10 py-5 rounded-full font-bold text-lg text-gray-700 hover:bg-gray-100 transition">
+                        View Menu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-8 md:mt-0 pt-8 border-t md:border-none border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <span class="text-[11px] uppercase tracking-widest text-gray-400 font-bold">
+                    © 2024 CupYork. NYC
+                </span>
+                <div class="flex gap-4 text-gray-400">
+                    <!-- Placeholder Social Icons -->
+                    <div class="w-4 h-4 bg-gray-200 rounded-full"></div>
+                    <div class="w-4 h-4 bg-gray-200 rounded-full"></div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    </script>
+</body>
+</html>
